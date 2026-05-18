@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Object Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="top-nav">
+        <a href="/">Vision Lab</a>
+        <a class="active" href="/objects">Object Detector</a>
+      </nav>
+
+      <section class="workspace">
+        <div class="panel upload-panel">
+          <div>
+            <p class="eyebrow">Object detection</p>
+            <h1>Detector</h1>
+            <p class="subtle">Upload an image to detect visible objects with bounding boxes, labels, and confidence scores.</p>
+          </div>
+
+          <label class="drop-zone" for="objectInput">
+            <input id="objectInput" type="file" accept="image/*">
+            <span class="drop-title">Choose an image</span>
+            <span class="drop-copy">Works best with clear objects on a simple background</span>
+          </label>
+
+          <button id="detectButton" type="button">Detect objects</button>
+          <p id="objectStatus" class="status"></p>
+        </div>
+
+        <div class="panel preview-panel">
+          <div class="preview-wrap">
+            <img id="objectPreview" alt="">
+            <canvas id="objectOverlay"></canvas>
+            <div id="objectEmptyState" class="empty-state">No image selected</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="results object-results" aria-live="polite">
+        <article class="panel summary-card">
+          <span class="label">Objects found</span>
+          <strong id="objectCount">0</strong>
+        </article>
+        <article class="panel summary-card">
+          <span class="label">Image size</span>
+          <strong id="objectSize">--</strong>
+        </article>
+      </section>
+
+      <section class="lower-grid single-column">
+        <div class="panel">
+          <h2>Detections</h2>
+          <div id="detectionList" class="detections"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='object_app.js') }}"></script>
+  </body>
+</html>
